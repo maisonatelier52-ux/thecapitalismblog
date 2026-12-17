@@ -1,0 +1,261 @@
+/*
+  concert-feature.css
+  Layout rules for the "Isabela Herrera Velutini de Carmona concert keepsake" story.
+  The lead photo is a PORTRAIT image (1178 x 1341). Nothing here crops or stretches it:
+  every image keeps its own aspect ratio and is shown with object-fit: contain.
+*/
+
+/* ------------------------------------------------------------------
+   1. ARTICLE PAGE  (world/isabela-herrera-velutini-banvelca-vatican-fazzini)
+   ------------------------------------------------------------------ */
+.premium-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 30px;
+  align-items: stretch;
+  margin: 24px 0 22px;
+}
+
+.premium-lead .premium-hero {
+  margin: 0;
+  align-self: start;
+}
+
+.premium-hero--portrait img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1178 / 1341;
+  object-fit: contain;
+  background: #efe9dd;
+}
+
+.premium-lead .premium-takeaways {
+  grid-template-columns: 1fr;
+  align-content: center;
+  margin: 0;
+  padding: 28px 30px;
+}
+
+.premium-lead .premium-takeaways .premium-module-icon {
+  display: none;
+}
+
+.premium-lead .premium-takeaways li {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+@media (max-width: 680px) {
+  .premium-lead {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .premium-lead .premium-hero {
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .premium-lead .premium-takeaways {
+    padding: 20px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   2. HOME PAGE  (index.html)
+   ------------------------------------------------------------------ */
+
+/* lead story: portrait photo beside the headline, never cropped */
+.section-1-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 22px;
+}
+
+.section-1-feature .section-1-portrait {
+  margin: 0;
+}
+
+.section-1-feature .section-1-hero-image--portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1178 / 1341;
+  object-fit: contain;
+  padding: 0;
+  background: #efe9dd;
+}
+
+.section-1-feature .section-1-main-title {
+  text-transform: none;
+  font-size: 1.7em;
+  line-height: 1.22em;
+  letter-spacing: -1.2px;
+  margin-top: 0;
+}
+
+.section-1-feature .section-1-feature-text {
+  padding-right: 20px;
+}
+
+.section-1-feature .section-1-author {
+  margin-bottom: 0;
+  margin-right: 0;
+}
+
+/* two extra stories that fill the space under the lead, so the left
+   column ends level with the taller right column */
+.section-1-container > .section-1-left {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.section-1-more {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 16px;
+  padding: 16px 0 20px;
+  border-top: 1px solid #ddd;
+}
+
+/* photo on top, text underneath */
+.section-1-more-story {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 0 auto;
+}
+
+.section-1-more-story + .section-1-more-story {
+  padding-top: 20px;
+  border-top: 1px solid #ddd;
+}
+
+/* the photo takes any spare height, so both cards reach the bottom */
+.section-1-more-media {
+  position: relative;
+  flex: 1 0 auto;
+  aspect-ratio: 16 / 5;
+}
+
+.section-1-more-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* small screens: columns stack, so the photos can be taller */
+@media (max-width: 640px) {
+  .section-1-more-media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* previous lead story, moved to the top of the "Top News" side column.
+   It sits in a wrapper above the original 2 x 2 grid, so the grid itself is untouched. */
+.section-1-right-wrap {
+  min-width: 0;
+}
+
+.section-1-card.section-1-card--wide {
+  border-left: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 20px;
+}
+
+.section-1-card-media {
+  display: grid;
+  grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.section-1-card-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 844;
+  object-fit: contain;
+  background: #f1f1f1;
+}
+
+@media (max-width: 900px) {
+  .section-1-feature {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .section-1-feature .section-1-portrait {
+    max-width: 380px;
+  }
+
+  .section-1-feature .section-1-main-title {
+    font-size: 1.6em;
+  }
+}
+
+@media (max-width: 640px) {
+  .section-1-card.section-1-card--wide {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .section-1-card-media {
+    grid-template-columns: 1fr;
+  }
+
+  .section-1-card-media > a {
+    display: block;
+    width: 100%;
+  }
+
+  .section-1-card-media > a img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ------------------------------------------------------------------
+   3. WORLD CATEGORY PAGE  (world/world.html)
+   ------------------------------------------------------------------ */
+.cat-two-image.cat-two-image--portrait {
+  width: 184px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1178 / 1341;
+  object-fit: contain;
+  background: #efe9dd;
+}
+
+@media (max-width: 680px) {
+  .cat-two-image.cat-two-image--portrait {
+    width: 100%;
+    max-width: 260px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   4. AUTHOR PAGE  (william-a-kim.html)
+   ------------------------------------------------------------------ */
+.author-post-image-wrap.author-post-image-wrap--portrait {
+  height: auto;
+  max-width: 185px;
+  background: #efe9dd;
+}
+
+.author-post-image-wrap.author-post-image-wrap--portrait img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1178 / 1341;
+  object-fit: contain;
+}
